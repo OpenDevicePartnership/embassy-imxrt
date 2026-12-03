@@ -2,8 +2,7 @@
 use core::cell::RefCell;
 use core::sync::atomic::{AtomicU32, Ordering, compiler_fence};
 
-use critical_section::CriticalSection;
-use critical_section::Mutex;
+use critical_section::{CriticalSection, Mutex};
 use embassy_time_driver::Driver;
 use embassy_time_queue_utils::Queue;
 
@@ -140,15 +139,8 @@ impl Rtc {
     #[cfg(feature = "rt")]
     fn next_period(&self) {
         critical_section::with(|cs| {
-            let period = self
-                .period
-                .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |p| Some(p + 1))
-                .unwrap_or_else(|p| {
-                    trace!("Unable to increment period. Time is now inaccurate");
-                    // TODO: additional error handling beyond logging
+            let period = self.period.fetch_add(1, Ordering::Relaxed);
 
-                    p
-                });
             let t = (period as u64) << 31;
 
             let alarm = &self.alarms.borrow(cs);
