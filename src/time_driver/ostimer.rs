@@ -1,8 +1,7 @@
 //! OS Timer Driver.
 use core::cell::RefCell;
 
-use critical_section::CriticalSection;
-use critical_section::Mutex;
+use critical_section::{CriticalSection, Mutex};
 use embassy_time_driver::Driver;
 use embassy_time_queue_utils::Queue;
 
