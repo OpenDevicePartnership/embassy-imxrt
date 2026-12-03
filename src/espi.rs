@@ -482,8 +482,8 @@ impl<'d> Espi<'d> {
         instance.config = config;
 
         // Configure ports
-        for port in 0..ESPI_PORTS {
-            instance.configure(port, config.ports_config[port]);
+        for (port, port_config) in config.ports_config.into_iter().enumerate() {
+            instance.configure(port, port_config);
         }
 
         // Set eSPI status block address
