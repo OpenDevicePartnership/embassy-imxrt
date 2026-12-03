@@ -353,16 +353,15 @@ dependencies = [
 [[package]]
 name = "embassy-sync"
 version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bbd85cf5a5ae56bdf26f618364af642d1d0a4e245cdd75cd9aabda382f65a81"
+source = "git+https://github.com/embassy-rs/embassy?rev=3a8eedfa2dd9def1317ea658e9fa14484b133bac#3a8eedfa2dd9def1317ea658e9fa14484b133bac"
 dependencies = [
- "cfg-if",
  "critical-section",
  "defmt 1.1.0",
  "embedded-io-async 0.7.0",
  "futures-core",
  "futures-sink",
  "heapless",
+ "mutex-traits",
 ]
 
 [[package]]
@@ -746,6 +745,12 @@ dependencies = [
  "defmt 1.1.0",
  "vcell",
 ]
+
+[[package]]
+name = "mutex-traits"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3929f2b5633d29cf7b6624992e5f3c1e9334f1193423e12d17be4faf678cde3f"
 
 [[package]]
 name = "nb"

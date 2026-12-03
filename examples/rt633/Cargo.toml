@@ -45,3 +45,7 @@ futures = { version = "0.3.30", default-features = false, features = [
 ] }
 mimxrt600-fcb = "0.2.0"
 rand = { version = "0.8.5", default-features = false }
+
+[patch.crates-io]
+# TODO: drop once an embassy-sync release includes embassy-rs/embassy#7634
+embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }
