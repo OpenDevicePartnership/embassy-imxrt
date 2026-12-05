@@ -108,6 +108,12 @@ who = "Felipe Balbi <febalbi@microsoft.com>"
 criteria = "safe-to-deploy"
 version = "0.5.0"
 
+[[audits.mutex-traits]]
+who = "Jerry Xie <jerryxie@microsoft.com>"
+criteria = "safe-to-deploy"
+version = "1.0.1"
+notes = "Full audit. Trait-only crate (161 lines): no dependencies, no build script, no proc macros, no std/FFI/IO imports. Unsafe is limited to the unsafe ScopedRawMutex/RawMutex trait contracts, a blanket ScopedRawMutex impl for RawMutex that relies on RawMutex's exclusivity contract, and a drop guard that calls unlock() only after a successful lock()/try_lock(), which is sound. Assisted-by: copilot-cli:claude-opus-5.5 cargo-vet"
+
 [[audits.num_enum]]
 who = "Billy Price <williamp@microsoft.com>"
 criteria = "safe-to-deploy"

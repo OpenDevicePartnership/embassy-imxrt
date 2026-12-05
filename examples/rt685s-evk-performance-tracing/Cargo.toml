@@ -60,3 +60,7 @@ systemview-tracing = [
     "embassy-executor/rtos-trace",
     "embassy-imxrt/systemview-tracing",
 ]
+
+[patch.crates-io]
+# TODO: drop once an embassy-sync release includes embassy-rs/embassy#7634
+embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }
