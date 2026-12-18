@@ -38,22 +38,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        msrv: ["1.90"] # We're relying on namespaced-features, which
-                       # was released in 1.60
-                       #
-                       # We also depend on `fixed' which requires rust
-                       # 1.71
-                       #
-                       # Additionally, we depend on embedded-hal-async
-                       # which requires 1.75
-                       #
-                       # embassy-time requires 1.79 due to
-                       # collapse_debuginfo
-                       #
-                       # embassy upstream switched to rust 1.83
-                       #
-                       # embedded-services (storage bus) dependency
-                       # requires 1.85
+        msrv: ["1.100"] # We're relying on namespaced-features, which
+                        # was released in 1.60
+                        #
+                        # We also depend on `fixed' which requires rust
+                        # 1.71
+                        #
+                        # Additionally, we depend on embedded-hal-async
+                        # which requires 1.75
+                        #
+                        # embassy-time requires 1.79 due to
+                        # collapse_debuginfo
+                        #
+                        # embassy upstream switched to rust 1.83
+                        #
+                        # embedded-services (storage bus) dependency
+                        # requires 1.85
+                        #
+                        # embassy-embedded-hal uses core::mem::DropGuard,
+                        # which requires 1.100
     name: ubuntu / ${{ matrix.msrv }} (${{ matrix.commit }})
     steps:
       - uses: actions/checkout@v4

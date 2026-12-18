@@ -22,46 +22,6 @@ url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
 [policy.embassy-imxrt]
 audit-as-crates-io = false
 
-[[exemptions.cc]]
-version = "1.2.63"
-criteria = "safe-to-run"
-notes = "Build dependency published via GitHub Actions by rust-lang/cc-rs team. Trusted publisher but uses GitHub team publishing which cargo-vet can't verify via trust entries."
-
 [[exemptions.chrono]]
 version = "0.4.44"
 criteria = "safe-to-deploy"
-
-[[exemptions.darling]]
-version = "0.20.11"
-criteria = "safe-to-run"
-
-[[exemptions.darling_core]]
-version = "0.20.11"
-criteria = "safe-to-run"
-
-[[exemptions.darling_macro]]
-version = "0.20.11"
-criteria = "safe-to-run"
-
-[[exemptions.embassy-executor]]
-version = "0.10.0"
-criteria = "safe-to-run"
-notes = "Embassy executor with major API changes. Published by lulf. 5609 lines - too large for diff audit. Trusted Embassy project maintainer."
-
-[[exemptions.embassy-executor-macros]]
-version = "0.7.0"
-criteria = "safe-to-run"
-
-[[exemptions.generator]]
-version = "0.8.9"
-criteria = "safe-to-run"
-notes = "Generator library used by loom. Published by Xudong-Huang. 5916 lines."
-
-[[exemptions.paste]]
-version = "1.0.15"
-criteria = "safe-to-deploy"
-
-[[exemptions.shlex]]
-version = "2.0.1"
-criteria = "safe-to-run"
-notes = "Shell-style word splitter pulled in transitively by the cc build dependency. Build-time only — not compiled into target firmware."

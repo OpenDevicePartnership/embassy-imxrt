@@ -177,7 +177,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        msrv: ["1.93"]
+        msrv: ["1.100"]
 
     name: ubuntu / ${{ matrix.msrv }}
     steps:

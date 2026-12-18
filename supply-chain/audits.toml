@@ -42,17 +42,35 @@ criteria = "safe-to-deploy"
 delta = "0.7.2 -> 0.8.0"
 notes = "Edition 2024. Bug fix: wakers in Signal::reset. Remove Sized bound from MutexGuard::map. Dependency updates (embedded-io-async 0.7.0, heapless 0.9). Implement futures_sink::Sink. Trusted publisher (lulf)."
 
+[[audits.embassy-sync]]
+who = "Kurtis Dinelle <kdinelle@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.8.0 -> 0.9.0"
+notes = "Reviewed all new/changed unsafe. Blocking Mutex now non-reentrant: raw mutexes detect reentry (panic/None) and unlock on drop, so lock() handing out &mut T is sound; CriticalSectionRawMutex releases its restore state exactly once, LIFO. Lock-free AtomicWaker is a faithful port of futures' state machine; cell access serialized by REGISTERING/WAKING bits, sound under reentrant wakers and preemption. New RpcService type-erases F/R into an 8-aligned inline slot with compile-time size/align checks and Send+'static bounds; ack/done handshake keeps one owner per phase across cancellation and panic recovery (minor caveat: a panicking executor waker during ack signal under caught unwinding could double-ack; outside reasonable use). SendDyn* pubsub Send/Sync only constructible with Send+Sync mutex. zerocopy_channel slots borrow their endpoint mutably, and unsound Sender::clear was removed. OnceLock gains Acquire/Release fix; multi_waker drops unsafe. Build script unchanged, no proc macros, no_std, no powerful imports. New dep mutex-traits already audited; portable-atomic optional. 111 lib tests pass, also under Miri. Assisted-by: GitHub Copilot:claude-opus-5.5 cargo-vet"
+
 [[audits.embassy-time]]
 who = "Jerry Xie <jerryxie@microsoft.com>"
 criteria = "safe-to-deploy"
 delta = "0.5.0 -> 0.5.1"
 notes = "Edition 2024. Added nanosecond conversion methods, 375kHz tick rate. Dependency updates (embassy-executor 0.10.0, embassy-time-driver 0.2.2). Added log feature. Trusted publisher (lulf)."
 
+[[audits.embassy-time]]
+who = "Kurtis Dinelle <kdinelle@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.5.1 -> 0.5.2"
+notes = "Reviewed delta 0.5.1 -> 0.5.2. Unsafe: TimeoutFuture pin projection unchanged and sound; wasm unsafe impl Send for Inner unchanged (single-threaded wasm); std driver now uses LazyLock/Mutex with no unsafe. New optional cmsdk driver: register access via derive-mmio (constructors are unsafe, so the caller is responsible); unsafe impl Send for AlarmState (Cell<u64>) is redundant but sound; on_interrupt_* entry points are marked unsafe but contain no unsafe operations. Discretion recorded: (1) safe driver_cmsdk::init_cortex_m (cmsdk+cortex-m features) calls NVIC::unmask on caller-chosen IRQs before init; misuse could break mask-based critical sections (e.g. RTIC on ARMv6-M), and an early IRQ only panics; not reachable from untrusted input. (2) cmsdk now() can go backwards by 2^32 timer cycles while the overflow IRQ is pending/masked; correctness/panic issue, no unsafe depends on monotonicity. (3) Timer::try_after_{secs,millis,micros,nanos} use the pre-existing unchecked Duration::from_* conversions, so huge inputs panic in debug or wrap in release before checked_add; correctness only. Optional cmsdk/wasm/std drivers not used by this project. Tests: lib tests pass; delta tests under Miri pass; overflow and cmsdk rollover reproduced. Assisted-by: GitHub Copilot:gpt-6.1-sol cargo-vet. Assisted-by: GitHub Copilot:claude-opus-5.5 cargo-vet"
+
 [[audits.embassy-time-driver]]
 who = "Jerry Xie <jerryxie@microsoft.com>"
 criteria = "safe-to-deploy"
 delta = "0.2.1 -> 0.2.2"
 notes = "Simple addition of 375kHz tick rate support. Edition update to 2024 with modern unsafe syntax. No behavior changes, well-documented. Trusted publisher (lulf)."
+
+[[audits.embassy-time-driver]]
+who = "Kurtis Dinelle <kdinelle@microsoft.com>"
+criteria = "safe-to-deploy"
+delta = "0.2.2 -> 0.2.3"
+notes = "Delta adds five feature-gated u64 tick rates and matching manifest and release-time generator entries. No new or changed unsafe; Driver ABI and runtime logic unchanged. Empty build.rs unchanged, no proc macros or dependency additions. The existing generator only rewrites the declared tick tables/manifests and runs rustfmt when explicitly invoked; it is not run during builds. All five new tick-rate features compile. Assisted-by: GitHub Copilot:gpt-6.1-sol cargo-vet"
 
 [[audits.embassy-time-queue-utils]]
 who = "Felipe Balbi <febalbi@microsoft.com>"
@@ -249,12 +267,12 @@ end = "2027-04-07"
 
 [[trusted.zerocopy]]
 criteria = "safe-to-deploy"
-user-id = 7178 # Joshua Liebow-Feeser (joshlf)
+user-id = 7178 # Josh Liebow-Feeser (joshlf)
 start = "2019-02-28"
 end = "2027-06-01"
 
 [[trusted.zerocopy-derive]]
 criteria = "safe-to-deploy"
-user-id = 7178 # Joshua Liebow-Feeser (joshlf)
+user-id = 7178 # Josh Liebow-Feeser (joshlf)
 start = "2019-02-28"
 end = "2027-06-01"
