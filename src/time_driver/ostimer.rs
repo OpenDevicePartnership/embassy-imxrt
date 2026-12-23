@@ -1,9 +1,7 @@
 //! OS Timer Driver.
 use core::cell::RefCell;
 
-use critical_section::CriticalSection;
-use embassy_sync::blocking_mutex::Mutex;
-use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
+use critical_section::{CriticalSection, Mutex};
 use embassy_time_driver::Driver;
 use embassy_time_queue_utils::Queue;
 
@@ -44,14 +42,14 @@ fn dec_to_gray(dec: u64) -> u64 {
 }
 
 embassy_time_driver::time_driver_impl!(static DRIVER: OsTimer = OsTimer {
-    alarms:  Mutex::const_new(CriticalSectionRawMutex::new(), AlarmState::new()),
+    alarms:  Mutex::new(AlarmState::new()),
     queue: Mutex::new(RefCell::new(Queue::new())),
 });
 
 struct OsTimer {
     /// Timestamp at which to fire alarm. u64::MAX if no alarm is scheduled.
-    alarms: Mutex<CriticalSectionRawMutex, AlarmState>,
-    queue: Mutex<CriticalSectionRawMutex, RefCell<Queue>>,
+    alarms: Mutex<AlarmState>,
+    queue: Mutex<RefCell<Queue>>,
 }
 
 impl OsTimer {
