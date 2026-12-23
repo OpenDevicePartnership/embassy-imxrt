@@ -127,13 +127,13 @@ impl<'d, 'a> Hasher<'d, 'a, Blocking> {
 
     /// Computes the hash of the given data
     pub fn hash(mut self, data: &[u8], hash: &mut [u8; HASH_LEN]) -> Result<(), Error> {
-        let mut iter = data.chunks_exact(BLOCK_LEN);
+        let (blocks, remainder) = data.as_chunks::<BLOCK_LEN>();
 
-        for block in &mut iter {
+        for block in blocks {
             self.submit_blocks(block)?;
         }
 
-        self.finalize(iter.remainder(), hash)?;
+        self.finalize(remainder, hash)?;
 
         Ok(())
     }
@@ -223,12 +223,12 @@ impl<'d, 'a> Hasher<'d, 'a, Async> {
 
     /// Computes the hash of the given data
     pub async fn hash(mut self, data: &[u8], hash: &mut [u8; HASH_LEN]) -> Result<(), Error> {
-        let mut iter = data.chunks_exact(BLOCK_LEN);
+        let (blocks, remainder) = data.as_chunks::<BLOCK_LEN>();
 
-        for block in &mut iter {
+        for block in blocks {
             self.submit_blocks(block).await?;
         }
 
-        self.finalize(iter.remainder(), hash).await
+        self.finalize(remainder, hash).await
     }
 }
